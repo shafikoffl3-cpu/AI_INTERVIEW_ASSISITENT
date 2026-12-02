@@ -19,24 +19,30 @@ client = Groq(api_key=key)
 
 prompt = "Generate 5 interview questions for the role of " + role
 
+
 if st.button("Generate Response"):
 
-    response = client.chat.completions.create(
-        model="openai/gpt-oss-safeguard-20b",
-        messages=[
-            {
-                "role": "system",
-                "content": "You are an experienced technical interviewer."
-            },
-            {
-                "role": "user",
-                "content": prompt
-            }
-        ],
-        temperature=0.7,
-        max_tokens=1000
-    )
+    try:
+        response = client.chat.completions.create(
+            model="openai/gpt-oss-safeguard-20b",
+            messages=[
+                {
+                    "role": "system",
+                    "content": "You are an experienced technical interviewer."
+                },
+                {
+                    "role": "user",
+                    "content": prompt
+                }
+            ],
+            temperature=0.7,
+            max_tokens=1000
+        )
 
-    output = response.choices[0].message.content
+        output = response.choices[0].message.content
+        st.success("Questions generated successfully!")
+        st.write(output)
 
-    st.write(output)
+    except Exception as e:
+        st.error(f"Error: {e}")
+
