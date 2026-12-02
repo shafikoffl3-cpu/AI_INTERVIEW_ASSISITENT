@@ -6,4 +6,4 @@ st.caption("Developed by SHAFEEEE")
 role = st.selectbox("Job role"["Python Developer","Java Developer","Data Analyst","Full Stack Developer"])
 key = st.secrets("grok_api_key")
 client = Groq(api_key = key)
-if st.button("Generate response")
+if st.button("Generate response"):
