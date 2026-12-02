@@ -8,9 +8,9 @@ key = st.secrets["grok_api_key"]
 client = Groq(api_key = key)
 prompt ="Generate 5 interview Questions for the role of " + role
 if st.button("Generate response"):
-response = client.chat.completions.create(
-    model="openai/gpt-oss-safeguard-20b",
-    messages = [
+    response = client.chat.completions.create(
+        model="openai/gpt-oss-safeguard-20b",
+        messages = [
         {
             "role" : "system",
             "content" : "You are an 25 Experienced Techincal Interviewer ."
