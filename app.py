@@ -223,7 +223,7 @@ if st.button("🚀 Generate Interview Questions"):
         try:
 
             # API Configuration
-            api_key = st.secrets["GROQ_API_KEY"]
+            api_key = st.secrets["grok_api_key"]
 
             client = Groq(api_key=api_key)
             prompt = f"""
