@@ -1,3 +1,4 @@
+
 import streamlit as st
 from groq import Groq
 
@@ -8,6 +9,7 @@ st.set_page_config(
     layout="centered"
 )
 
+# Custom CSS
 st.markdown("""
 <style>
 .stApp {
@@ -116,11 +118,11 @@ div[data-testid="stMarkdownContainer"] {
 hr {
     border-color: #A855F7;
 }
-
 </style>
 """, unsafe_allow_html=True)
 
 
+# Main Title
 st.title("🤖 AI Interview Preparation Assistant")
 
 st.caption("✨ Developed by A Mohammed Shafik (Shafeee ✨)")
@@ -131,6 +133,8 @@ st.write(
 
 st.divider()
 
+
+# Job Role Selection
 st.subheader("💼 Select Your Job Role")
 
 job_role = st.selectbox(
@@ -144,6 +148,8 @@ job_role = st.selectbox(
     ]
 )
 
+
+# Experience Level
 st.subheader("📊 Select Your Experience Level")
 
 experience = st.selectbox(
@@ -157,6 +163,8 @@ experience = st.selectbox(
 
 st.divider()
 
+
+# Sidebar Dashboard
 with st.sidebar:
 
     st.title("👨‍💻 My Dashboard")
@@ -208,6 +216,8 @@ with st.sidebar:
         ]
     )
 
+
+# AI Model Configuration
 model_options = {
     "GPT-OSS": "openai/gpt-oss-120b",
     "QWEN": "qwen/qwen3-32b"
@@ -216,16 +226,19 @@ model_options = {
 st.divider()
 
 
+# Generate Interview Questions
 if st.button("🚀 Generate Interview Questions"):
 
     with st.spinner("✨ AI is preparing your questions..."):
 
         try:
 
-            # API Configuration
-            api_key = st.secrets["grok_api_key"]
+            # Secure Groq API Configuration
+            api_key = st.secrets["groq_api_key"]
 
             client = Groq(api_key=api_key)
+
+            # Prompt
             prompt = f"""
             Generate 5 technical interview questions
             for the following details.
@@ -240,6 +253,7 @@ if st.button("🚀 Generate Interview Questions"):
             Number the questions from 1 to 5.
             """
 
+            # Groq API Request
             response = client.chat.completions.create(
 
                 model=model_options[selected_model],
@@ -259,11 +273,14 @@ if st.button("🚀 Generate Interview Questions"):
                     }
                 ],
 
-                temperature=0.7
+                temperature=0.7,
+                max_tokens=1000
             )
 
+            # Get AI Response
             result = response.choices[0].message.content
 
+            # Display Results
             st.success("🎉 Questions Generated Successfully!")
 
             st.divider()
@@ -273,6 +290,13 @@ if st.button("🚀 Generate Interview Questions"):
             st.markdown(result)
 
             st.balloons()
+
+        except KeyError:
+
+            st.error(
+                "Groq API key not found! "
+                "Please configure groq_api_key in Streamlit Secrets."
+            )
 
         except Exception as error:
 
